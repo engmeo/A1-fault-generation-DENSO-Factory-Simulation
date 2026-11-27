@@ -1,0 +1,43 @@
+Generating healthy baseline ...
+Applying speed drift (linear ramp, s=0.6) ...
+Applying temperature drift (linear ramp, s=0.6) ...
+Wrote CSV: C:\A1-fault-generation\data\healthy_sensor_drift_demo.csv
+Wrote CSV: C:\A1-fault-generation\data\speed_drift_sensor_drift_demo.csv
+Wrote CSV: C:\A1-fault-generation\data\temperature_drift_sensor_drift_demo.csv
+Wrote PNG: C:\A1-fault-generation\results\sensor_drift_comparison.png
+
+=== Structured drift relative to healthy measurements ===
+
+* speed drift:
+  targeted channel    : speed
+  family              : linear_ramp
+  severity            : 0.6
+  onset               : instantaneous
+  sign                : 1.0
+  healthy RMS         : 1450.07
+  drifted RMS         : 1452.57
+  RMS delta           : +2.50027
+  max abs drift       : +5.01136
+  mean drift          : +2.49961
+  affected channels   : ('speed',)
+  other channels      : unchanged vs healthy (mechanism contract F4)
+
+* temperature drift:
+  targeted channel    : temperature
+  family              : linear_ramp
+  severity            : 0.6
+  onset               : instantaneous
+  sign                : 1.0
+  healthy RMS         : 31.0222
+  drifted RMS         : 31.0238
+  RMS delta           : +0.00161282
+  max abs drift       : +0.00310979
+  mean drift          : +0.0015575
+  affected channels   : ('temperature',)
+  other channels      : unchanged vs healthy (mechanism contract F4)
+
+Demo completed successfully.
+CSVs: C:\A1-fault-generation\data\healthy_sensor_drift_demo.csv, C:\A1-fault-generation\data\speed_drift_sensor_drift_demo.csv, C:\A1-fault-generation\data\temperature_drift_sensor_drift_demo.csv
+PNG : C:\A1-fault-generation\results\sensor_drift_comparison.png
+
+RC: 0

@@ -1,0 +1,10 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.1.1, pluggy-1.6.0
+rootdir: C:\A1-fault-generation
+collected 1 item
+
+tests\test_sensor_drift.py .                                             [100%]
+
+============================== 1 passed in 1.04s ==============================
+
+RC: 0

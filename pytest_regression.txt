@@ -1,0 +1,11 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\tuant\AppData\Local\Programs\Python\Python312\python.exe
+cachedir: .pytest_cache
+rootdir: C:\A1-fault-generation
+collecting ... collected 1 item
+
+tests/test_sensor_drift.py::test_sensor_drift_model_accepts_dict_times PASSED [100%]
+
+============================== 1 passed in 0.80s ==============================
+
+RC: 0

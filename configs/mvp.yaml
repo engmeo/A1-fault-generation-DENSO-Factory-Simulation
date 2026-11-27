@@ -1,0 +1,89 @@
+# ============================================================================
+# A1 MVP experiment deck -- Phase 1: normal (healthy) machine simulation.
+# One operating point per sample; coupled physics; deterministic RNG.
+# See docs/architecture.md section 6 and docs/assumptions.md.
+# ============================================================================
+
+seed: 42              # global RNG seed (every component derives its own child)
+duration_s: 60.0      # length of one simulated recording [s]
+
+# ---------------------------------------------------------------------------
+# Machine / operating point (docs/assumptions.md A.1-A.3)
+# ---------------------------------------------------------------------------
+machine:
+  rated_speed_rpm: 1450.0
+  rated_current_a: 30.0
+  inertia_kgm2: 0.05
+  kt_nm_per_a: 1.2          # torque constant (A.1)
+  r_a_ohm: 0.4              # armature resistance -> copper loss
+  b_viscous_nms_per_rad: 0.02
+  tau_coulomb_nm: 0.35
+  i_noload_a: 1.6
+  coup_loss_coeff: 0.004
+  thermal:
+    cap_j_per_k: 4000.0     # lumped thermal capacitance (A.3, B.5)
+    hA_w_per_k: 25.0        # cooling conductance (A.3)
+    ambient_c: 25.0
+  operating_points:
+    - {rpm: 1200, load_nm: 10.0}
+    - {rpm: 1450, load_nm: 12.0}
+
+# ---------------------------------------------------------------------------
+# Coupled dynamics knobs (around the equilibrium) -- rarely need changes.
+# ---------------------------------------------------------------------------
+dynamics:
+  torque_ripple_1x: 0.015
+  torque_ripple_2x: 0.006
+  process_fluct_frac: 0.004
+  speed_reg_frac: 0.0015
+  speed_coupling: 0.5
+  harmonics: 6
+  ratio_21: 0.20
+  harmonic_rolloff: 1.4
+  vib_1x_coeff: 1.0e-4
+  vib_load_exp: 0.5
+  vib_ref_load_nm: 12.0
+  vib_bb_frac: 0.16
+  initial_temp_frac: 0.1
+
+# ---------------------------------------------------------------------------
+# Sensor model (B.6): native rate, SNR of the additive Gaussian noise,
+# physical units, saturation range, optional ADC quantization (off by default).
+# ---------------------------------------------------------------------------
+sensors:
+  speed:
+    fs: 100.0
+    snr_db: 50.0
+    unit: rpm
+    min: 0.0
+    max: 3000.0
+  torque:
+    fs: 100.0
+    snr_db: 50.0
+    unit: N*m
+    min: 0.0
+    max: 100.0
+  current:
+    fs: 100.0
+    snr_db: 50.0
+    unit: A
+    min: 0.0
+    max: 100.0
+  temperature:
+    fs: 1.0
+    snr_db: 50.0
+    unit: degC
+    min: -40.0
+    max: 150.0
+  vibration:
+    fs: 10000.0
+    snr_db: 25.0
+    unit: m/s2
+    min: -200.0
+    max: 200.0
+
+# ---------------------------------------------------------------------------
+# Simulator-wide options (Phase 1)
+# ---------------------------------------------------------------------------
+simulator:
+  master_fs: null        # null -> max(sensor fs), the 10 kHz vibration grid

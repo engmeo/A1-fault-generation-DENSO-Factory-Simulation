@@ -1,0 +1,37 @@
+# A1 Phase 3 -- MVP dataset generation deck (small by design).
+# Sensor/physics configs are reused from configs/mvp.yaml (never duplicated
+# physics); this file controls only dataset assembly. All output is synthetic;
+# see dataset.schema.LIMITATIONS.
+
+seed: 42
+duration_s: 6.0            # seconds per sample (short MVP keeps files small)
+samples_per_class: 6       # total per class across all splits (balanced)
+classes: [healthy, bearing_degradation, shaft_misalignment, overheating, sensor_drift, intermittent]
+
+severity:                  # severity sampling for faulted classes
+  mode: uniform            # uniform | fixed
+  min: 0.4
+  max: 0.9
+
+splits:                    # deterministic fractions; remainder goes to test
+  train: 0.5
+  val: 0.25
+  test: 0.25
+
+f4_channels: [temperature, current]   # F4 target channels, cycled per sample
+
+operating_points: null     # null -> reuse configs/mvp.yaml operating points
+
+fault_params:              # optional per-class mechanism overrides (merged)
+  bearing_degradation: {onset_time_s: 0.0, ramp_duration_s: 1.0}
+  shaft_misalignment: {onset_time_s: 0.0}
+  overheating: {onset_time_s: 0.0}
+  sensor_drift: {onset_time_s: 0.0}
+  intermittent: {onset_time_s: 0.0, pattern: {active_s: 0.5, inactive_s: 1.5}}
+
+output:
+  dir: data/dataset
+  metadata: metadata.csv
+  signals: signals
+  splits: splits.json
+  card: dataset_card.md

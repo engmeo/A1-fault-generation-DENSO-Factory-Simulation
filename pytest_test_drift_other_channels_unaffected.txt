@@ -1,0 +1,11 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.1.1, pluggy-1.6.0
+rootdir: C:\A1-fault-generation
+collected 0 items
+
+============================ no tests ran in 0.69s ============================
+ERROR: not found: C:\A1-fault-generation\tests\test_sensor_drift.py::test_drift_other_channels_unaffected
+(no match in any of [<Module test_sensor_drift.py>])
+
+
+RC: 4

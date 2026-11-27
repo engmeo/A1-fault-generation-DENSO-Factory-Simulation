@@ -1,0 +1,6 @@
+# Generated artifacts (README.md: git-ignored from Phase 1 onward)
+data/
+results/
+__pycache__/
+*.pyc
+.pytest_cache/
